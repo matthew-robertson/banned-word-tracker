@@ -91,6 +91,9 @@ class TestCheckIfMessageInfringes(unittest.TestCase):
 			0, None)
 		self.assertTrue(test_ban.check_if_message_infringes(' <@12345> '))
 		self.assertTrue(test_ban.check_if_message_infringes('<@12345>'))
+		self.assertTrue(test_ban.check_if_message_infringes("here's an at: <@12345>, it's my fave"))
+		self.assertTrue(test_ban.check_if_message_infringes('(<@12345>)'))
+		self.assertFalse(test_ban.check_if_message_infringes('(<@123456>)'))
 
 	def test_check_if_message_infringes__similar_word_unicode(self):
 		test_ban = BanInstance(
