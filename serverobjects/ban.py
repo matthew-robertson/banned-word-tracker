@@ -49,8 +49,9 @@ class BanInstance:
       self.infracted_at = datetime.datetime.strptime(jData['infracted_at'], "%Y-%m-%d %H:%M:%S")
 
   def check_if_message_infringes(self, message):
-    word_boundary_chars = '(?:^|$|\\s|\\b)'
-    pattern = word_boundary_chars + confusable_regex(self.banned_word, True) + word_boundary_chars
+    # A mention next to punctuation (e.g. <@12345>,) has no \b between the two non-word characters.
+    boundary = r'(?:\b|(?<!\w)(?!\w))'
+    pattern = boundary + confusable_regex(self.banned_word, True) + boundary
     if re.search(pattern, message) is not None:
       return True
     return False
